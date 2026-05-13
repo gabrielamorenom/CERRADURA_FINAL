@@ -1,0 +1,29 @@
+|rom_horarios
+segundos[0] => LessThan0.IN16
+segundos[0] => LessThan1.IN16
+segundos[0] => LessThan2.IN16
+segundos[1] => LessThan0.IN15
+segundos[1] => LessThan1.IN15
+segundos[1] => LessThan2.IN15
+segundos[2] => LessThan0.IN14
+segundos[2] => LessThan1.IN14
+segundos[2] => LessThan2.IN14
+segundos[3] => LessThan0.IN13
+segundos[3] => LessThan1.IN13
+segundos[3] => LessThan2.IN13
+segundos[4] => LessThan0.IN12
+segundos[4] => LessThan1.IN12
+segundos[4] => LessThan2.IN12
+segundos[5] => LessThan0.IN11
+segundos[5] => LessThan1.IN11
+segundos[5] => LessThan2.IN11
+segundos[6] => LessThan0.IN10
+segundos[6] => LessThan1.IN10
+segundos[6] => LessThan2.IN10
+segundos[7] => LessThan0.IN9
+segundos[7] => LessThan1.IN9
+segundos[7] => LessThan2.IN9
+horario[0] <= horario.DB_MAX_OUTPUT_PORT_TYPE
+horario[1] <= horario.DB_MAX_OUTPUT_PORT_TYPE
+
+

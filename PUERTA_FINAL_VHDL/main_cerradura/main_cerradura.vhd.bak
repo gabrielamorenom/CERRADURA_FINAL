@@ -1,0 +1,174 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity main_cerradura is
+    port(
+        CLOCK_50      : in  std_logic;
+        Reset         : in  std_logic;
+        UP_DOWN       : in  std_logic;
+        sensor_puerta : in  std_logic;
+        Fila          : in  std_logic_vector(3 downto 0);
+        Columna       : out std_logic_vector(3 downto 0);
+        D_contra0     : out std_logic_vector(6 downto 0);
+        D_contra1     : out std_logic_vector(6 downto 0);
+        D_contra2     : out std_logic_vector(6 downto 0);
+        D_contra3     : out std_logic_vector(6 downto 0);
+        Display0      : out std_logic_vector(6 downto 0);
+        Display1      : out std_logic_vector(6 downto 0);
+        Display2      : out std_logic_vector(6 downto 0);
+        Display3      : out std_logic_vector(6 downto 0);
+        BEEP          : out std_logic;
+        servo_pwm     : out std_logic;
+        LED_OPEN      : out std_logic;
+        LED_ALARMA    : out std_logic;
+        LED_CONFIG    : out std_logic
+    );
+end entity;
+
+architecture rtl of main_cerradura is
+    signal tick_1hz      : std_logic;
+    signal blink_1hz     : std_logic;
+    signal horario_cnt   : std_logic_vector(7 downto 0);
+    signal horario_id    : std_logic_vector(1 downto 0);
+    signal tecla_s       : std_logic_vector(3 downto 0);
+    signal tecla_ok_s    : std_logic;
+    signal clave_shift_s : std_logic_vector(15 downto 0);
+    signal digits_s      : integer range 0 to 4;
+    signal acceso_ok_s   : std_logic;
+    signal servo_s       : std_logic;
+    signal alarma_s      : std_logic;
+    signal s1_fsm        : std_logic;
+    signal s0_fsm        : std_logic;
+    signal intentos_s    : std_logic_vector(1 downto 0);
+    signal modo_admin_s  : std_logic;
+    signal save_s        : std_logic;
+    signal del_s         : std_logic;
+    signal user_on_s     : std_logic;
+    signal user_idx_s    : std_logic_vector(1 downto 0);
+    signal user_load_s   : std_logic;
+    signal horario_mask_s: std_logic_vector(3 downto 0);
+    signal edit_hora_s   : std_logic;
+    signal total_dig_s   : integer range 0 to 4;
+    signal clave_buf_s   : std_logic_vector(15 downto 0);
+
+begin
+
+    modo_admin_s <= '1' when tecla_s = x"E" else '0';
+
+    U_DIV : entity work.divisorfrec
+    port map(
+        clk   => CLOCK_50,
+        reset => Reset,
+        out1  => tick_1hz,
+        out2  => blink_1hz
+    );
+
+    U_CONTADOR : entity work.count18O
+    port map(
+        Clk        => tick_1hz,
+        Reset      => Reset,
+        UP_DOWN    => UP_DOWN,
+        CNT        => horario_cnt,
+        horario_id => horario_id
+    );
+
+    U_TECLADO : entity work.tecladomatricial_test
+    port map(
+        clk          => CLOCK_50,
+        reset        => Reset,
+        Fila         => Fila,
+        Columna      => Columna,
+        Tecla        => tecla_s,
+        tecla_valida => tecla_ok_s
+    );
+
+    U_SHIFT : entity work.shift_register
+    port map(
+        clk        => CLOCK_50,
+        reset      => Reset,
+        enable     => tecla_ok_s,
+        tecla_in   => tecla_s,
+        data_out   => clave_shift_s,
+        digits_out => digits_s
+    );
+
+    U_GESTOR : entity work.gestor_accesos
+    port map(
+        clk_sys            => CLOCK_50,
+        rst_n              => Reset,
+        modo_admin         => modo_admin_s,
+        tecla_hex          => tecla_s,
+        tecla_ok           => tecla_ok_s,
+        franja_actual      => horario_id,
+        clave_ingresada    => clave_shift_s,
+        acceso_permitido   => acceso_ok_s,
+        datos_guardados    => save_s,
+        usuario_eliminado  => del_s,
+        usuario_habilitado => user_on_s,
+        indice_usuario     => user_idx_s,
+        usuario_cargado    => user_load_s,
+        mascara_horario    => horario_mask_s,
+        modo_edicion_hora  => edit_hora_s,
+        total_digitos      => total_dig_s,
+        buffer_clave       => clave_buf_s
+    );
+
+    U_FSM : entity work.FSM_ACCESOS
+    port map(
+        clk           => CLOCK_50,
+        reset         => Reset,
+        tecla_valida  => tecla_ok_s,
+        sensor_puerta => sensor_puerta,
+        acceso_ok     => acceso_ok_s,
+        digits_ok     => '1' when digits_s = 4 else '0',
+        modo_admin    => modo_admin_s,
+        servo_enable  => servo_s,
+        alarma_enable => alarma_s,
+        S1            => s1_fsm,
+        S0            => s0_fsm,
+        intentos_out  => intentos_s
+    );
+
+    U_DISP_PASS : entity work.display_shift
+    port map(
+        data_in => clave_shift_s,
+
+        HEX0 => D_contra0,
+        HEX1 => D_contra1,
+        HEX2 => D_contra2,
+        HEX3 => D_contra3
+    );
+
+    U_ESTADOS : entity work.estado_sistema
+    port map(
+        S1 => s1_fsm,
+        S0 => s0_fsm,
+        enable => '1',
+
+        Display_0 => Display0,
+        Display_1 => Display1,
+        Display_2 => Display2,
+        Display_3 => Display3
+    );
+
+    U_SERVO : entity work.pwm_servo
+    port map(
+        clk         => CLOCK_50,
+        reset       => Reset,
+        led_entrega => servo_s,
+        servo_pwm   => servo_pwm
+    );
+
+    U_BUZZER : entity work.BUZZER
+    port map(
+        CLK   => CLOCK_50,
+        RESET => alarma_s,
+        BEEP  => BEEP
+    );
+	 
+    LED_OPEN   <= servo_s;
+    LED_ALARMA <= alarma_s and blink_1hz;
+    LED_CONFIG <= modo_admin_s;
+
+end architecture;

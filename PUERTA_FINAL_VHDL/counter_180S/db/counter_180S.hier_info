@@ -1,0 +1,29 @@
+|counter_180S
+clock => cnt_int[0].CLK
+clock => cnt_int[1].CLK
+clock => cnt_int[2].CLK
+clock => cnt_int[3].CLK
+clock => cnt_int[4].CLK
+clock => cnt_int[5].CLK
+clock => cnt_int[6].CLK
+clock => cnt_int[7].CLK
+reset => cnt_int[0].ACLR
+reset => cnt_int[1].ACLR
+reset => cnt_int[2].ACLR
+reset => cnt_int[3].ACLR
+reset => cnt_int[4].ACLR
+reset => cnt_int[5].ACLR
+reset => cnt_int[6].ACLR
+reset => cnt_int[7].ACLR
+enable => count.IN0
+start => count.IN1
+cnt[0] <= cnt_int[0].DB_MAX_OUTPUT_PORT_TYPE
+cnt[1] <= cnt_int[1].DB_MAX_OUTPUT_PORT_TYPE
+cnt[2] <= cnt_int[2].DB_MAX_OUTPUT_PORT_TYPE
+cnt[3] <= cnt_int[3].DB_MAX_OUTPUT_PORT_TYPE
+cnt[4] <= cnt_int[4].DB_MAX_OUTPUT_PORT_TYPE
+cnt[5] <= cnt_int[5].DB_MAX_OUTPUT_PORT_TYPE
+cnt[6] <= cnt_int[6].DB_MAX_OUTPUT_PORT_TYPE
+cnt[7] <= cnt_int[7].DB_MAX_OUTPUT_PORT_TYPE
+
+

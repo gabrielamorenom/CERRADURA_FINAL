@@ -1,0 +1,36 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity counter_180S is
+    port
+    (
+        clock : in  std_logic;
+        reset : in  std_logic;
+        cnt   : out std_logic_vector(7 downto 0)
+    );
+end counter_180S;
+
+architecture arch_counter of counter_180S is
+
+    signal cnt_int : integer range 0 to 180 := 0;
+
+begin
+
+    count : process(clock, reset)
+    begin
+        if reset = '0' then
+            cnt_int <= 0;
+
+        elsif rising_edge(clock) then
+            if cnt_int = 180 then
+                cnt_int <= 0;
+            else
+                cnt_int <= cnt_int + 1;
+            end if;
+        end if;
+    end process;
+
+    cnt <= std_logic_vector(to_unsigned(cnt_int, 8));
+
+end arch_counter;

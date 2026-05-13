@@ -1,0 +1,308 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity fsm_config is
+    port(
+        clk_sys            : in  std_logic;
+        rst_n              : in  std_logic;
+        modo_admin         : in  std_logic;
+        tecla_hex          : in  std_logic_vector(3 downto 0);
+        tecla_ok           : in  std_logic;
+        franja_actual      : in  std_logic_vector(1 downto 0);
+        clave_ingresada    : in  std_logic_vector(15 downto 0);
+
+        acceso_permitido   : out std_logic;
+        datos_guardados    : out std_logic;
+        usuario_eliminado  : out std_logic;
+        usuario_habilitado : out std_logic;
+        indice_usuario     : out std_logic_vector(1 downto 0);
+        usuario_cargado    : out std_logic;
+        mascara_horario    : out std_logic_vector(3 downto 0);
+        modo_edicion_hora  : out std_logic;
+        total_digitos      : out integer range 0 to 4;
+        buffer_clave       : out std_logic_vector(15 downto 0)
+    );
+end fsm_config;
+
+architecture arch of fsm_config is
+
+    type estado_config is (
+        IDENTIFICACION_USUARIOS,
+        IDENTIFICAR_MODIFICACION,
+        ACTUALIZAR_REGISTRO
+    );
+
+    signal estado : estado_config := IDENTIFICACION_USUARIOS;
+
+    type memoria_claves is array (0 to 3) of std_logic_vector(15 downto 0);
+    type memoria_horas  is array (0 to 3) of std_logic_vector(3 downto 0);
+
+    signal claves_ram : memoria_claves := (
+        0 => x"1234",
+        1 => x"4567",
+        2 => x"0132",
+        3 => x"9999"
+    );
+
+    -- bit 0 = mañana
+    -- bit 1 = tarde
+    -- bit 2 = noche
+    -- bit 3 = fin de semana
+    signal horarios_ram : memoria_horas := (
+        0 => "1001",
+        1 => "0010",
+        2 => "1100",
+        3 => "1111"
+    );
+
+    signal usuarios_on : std_logic_vector(3 downto 0) := "1111";
+
+    signal usuario_sel      : integer range 0 to 3 := 0;
+    signal usuario_listo    : std_logic := '0';
+
+    signal clave_temp       : std_logic_vector(15 downto 0) := (others => '0');
+    signal horario_temp     : std_logic_vector(3 downto 0) := (others => '0');
+    signal contador_digits  : integer range 0 to 4 := 0;
+
+    signal editar_horario_i : std_logic := '0';
+
+    signal tecla_prev       : std_logic := '0';
+    signal tecla_pulso      : std_logic;
+
+    function validar_horario(
+        mascara : std_logic_vector(3 downto 0);
+        periodo : std_logic_vector(1 downto 0)
+    ) return std_logic is
+    begin
+        case periodo is
+            when "00"   => return mascara(0);
+            when "01"   => return mascara(1);
+            when "10"   => return mascara(2);
+            when others => return mascara(3);
+        end case;
+    end function;
+
+begin
+
+    tecla_pulso <= tecla_ok and not tecla_prev;
+
+    process(clk_sys, rst_n)
+    begin
+        if rst_n = '1' then
+
+            estado             <= IDENTIFICACION_USUARIOS;
+            usuario_sel        <= 0;
+            usuario_listo      <= '0';
+            clave_temp         <= (others => '0');
+            horario_temp       <= (others => '0');
+            contador_digits    <= 0;
+            editar_horario_i   <= '0';
+            tecla_prev         <= '0';
+            datos_guardados    <= '0';
+            usuario_eliminado  <= '0';
+
+        elsif rising_edge(clk_sys) then
+
+            tecla_prev <= tecla_ok;
+
+            datos_guardados   <= '0';
+            usuario_eliminado <= '0';
+
+            if modo_admin = '0' then
+
+                estado           <= IDENTIFICACION_USUARIOS;
+                usuario_listo    <= '0';
+                clave_temp       <= (others => '0');
+                horario_temp     <= (others => '0');
+                contador_digits  <= 0;
+                editar_horario_i <= '0';
+
+            else
+
+                if tecla_pulso = '1' then
+
+                    case estado is
+
+                        ------------------------------------------------------------------
+                        -- ESTADO 1: IDENTIFICACION DE USUARIOS
+                        -- Selecciona usuario con teclas 1, 2, 3 o 4
+                        ------------------------------------------------------------------
+                        when IDENTIFICACION_USUARIOS =>
+
+                            case tecla_hex is
+
+                                when x"1" =>
+                                    usuario_sel      <= 0;
+                                    usuario_listo    <= '1';
+                                    horario_temp     <= horarios_ram(0);
+                                    clave_temp       <= (others => '0');
+                                    contador_digits  <= 0;
+                                    editar_horario_i <= '0';
+                                    estado           <= IDENTIFICAR_MODIFICACION;
+
+                                when x"2" =>
+                                    usuario_sel      <= 1;
+                                    usuario_listo    <= '1';
+                                    horario_temp     <= horarios_ram(1);
+                                    clave_temp       <= (others => '0');
+                                    contador_digits  <= 0;
+                                    editar_horario_i <= '0';
+                                    estado           <= IDENTIFICAR_MODIFICACION;
+
+                                when x"3" =>
+                                    usuario_sel      <= 2;
+                                    usuario_listo    <= '1';
+                                    horario_temp     <= horarios_ram(2);
+                                    clave_temp       <= (others => '0');
+                                    contador_digits  <= 0;
+                                    editar_horario_i <= '0';
+                                    estado           <= IDENTIFICAR_MODIFICACION;
+
+                                when x"4" =>
+                                    usuario_sel      <= 3;
+                                    usuario_listo    <= '1';
+                                    horario_temp     <= horarios_ram(3);
+                                    clave_temp       <= (others => '0');
+                                    contador_digits  <= 0;
+                                    editar_horario_i <= '0';
+                                    estado           <= IDENTIFICAR_MODIFICACION;
+
+                                when others =>
+                                    estado <= IDENTIFICACION_USUARIOS;
+
+                            end case;
+
+                        ------------------------------------------------------------------
+                        -- ESTADO 2: IDENTIFICAR MODIFICACION
+                        -- E = cambiar entre clave y horario
+                        -- F = guardar
+                        -- A = deshabilitar usuario
+                        -- B = habilitar usuario
+                        -- C = borrar clave temporal
+                        -- Numeros = modificar clave u horario
+                        ------------------------------------------------------------------
+                        when IDENTIFICAR_MODIFICACION =>
+
+                            case tecla_hex is
+
+                                when x"E" =>
+                                    editar_horario_i <= not editar_horario_i;
+                                    estado <= IDENTIFICAR_MODIFICACION;
+
+                                when x"F" =>
+                                    estado <= ACTUALIZAR_REGISTRO;
+
+                                when x"A" =>
+                                    usuarios_on(usuario_sel) <= '0';
+                                    usuario_eliminado <= '1';
+
+                                    clave_temp <= (others => '0');
+                                    contador_digits <= 0;
+                                    usuario_listo <= '0';
+                                    editar_horario_i <= '0';
+
+                                    estado <= IDENTIFICACION_USUARIOS;
+
+                                when x"B" =>
+                                    usuarios_on(usuario_sel) <= '1';
+                                    estado <= IDENTIFICAR_MODIFICACION;
+
+                                when x"C" =>
+                                    clave_temp <= (others => '0');
+                                    contador_digits <= 0;
+                                    estado <= IDENTIFICAR_MODIFICACION;
+
+                                when others =>
+
+                                    if editar_horario_i = '1' then
+
+                                        case tecla_hex is
+                                            when x"5" =>
+                                                horario_temp(0) <= not horario_temp(0);
+                                            when x"6" =>
+                                                horario_temp(1) <= not horario_temp(1);
+                                            when x"7" =>
+                                                horario_temp(2) <= not horario_temp(2);
+                                            when x"8" =>
+                                                horario_temp(3) <= not horario_temp(3);
+                                            when others =>
+                                                null;
+                                        end case;
+
+                                    else
+
+                                        if tecla_hex <= x"9" then
+                                            if contador_digits < 4 then
+                                                clave_temp <= clave_temp(11 downto 0) & tecla_hex;
+                                                contador_digits <= contador_digits + 1;
+                                            end if;
+                                        end if;
+
+                                    end if;
+
+                                    estado <= IDENTIFICAR_MODIFICACION;
+
+                            end case;
+
+                        ------------------------------------------------------------------
+                        -- ESTADO 3: ACTUALIZAR REGISTRO
+                        -- Guarda clave, horario y habilita usuario
+                        ------------------------------------------------------------------
+                        when ACTUALIZAR_REGISTRO =>
+
+                            if contador_digits = 4 then
+                                claves_ram(usuario_sel) <= clave_temp;
+                            end if;
+
+                            horarios_ram(usuario_sel) <= horario_temp;
+                            usuarios_on(usuario_sel) <= '1';
+
+                            datos_guardados <= '1';
+
+                            clave_temp <= (others => '0');
+                            contador_digits <= 0;
+                            usuario_listo <= '0';
+                            editar_horario_i <= '0';
+
+                            estado <= IDENTIFICACION_USUARIOS;
+
+                    end case;
+
+                end if;
+
+            end if;
+
+        end if;
+    end process;
+
+    ------------------------------------------------------------------
+    -- VALIDACION NORMAL DE ACCESO
+    ------------------------------------------------------------------
+    process(claves_ram, usuarios_on, horarios_ram, franja_actual, clave_ingresada)
+        variable acceso_ok : std_logic;
+    begin
+        acceso_ok := '0';
+
+        for i in 0 to 3 loop
+            if usuarios_on(i) = '1' then
+                if clave_ingresada = claves_ram(i) then
+                    if validar_horario(horarios_ram(i), franja_actual) = '1' then
+                        acceso_ok := '1';
+                    end if;
+                end if;
+            end if;
+        end loop;
+
+        acceso_permitido <= acceso_ok;
+    end process;
+
+    usuario_habilitado <= usuarios_on(usuario_sel);
+    indice_usuario     <= std_logic_vector(to_unsigned(usuario_sel, 2));
+    usuario_cargado    <= usuario_listo;
+    mascara_horario    <= horario_temp;
+    modo_edicion_hora  <= editar_horario_i;
+    total_digitos      <= contador_digits;
+    buffer_clave       <= clave_temp;
+
+end arch;

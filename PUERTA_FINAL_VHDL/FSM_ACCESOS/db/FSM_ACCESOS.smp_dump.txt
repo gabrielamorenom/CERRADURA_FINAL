@@ -1,0 +1,8 @@
+
+State Machine - |FSM_ACCESOS|state
+Name state.CONFIG state.ALM state.D_OPEN state.CHECK state.IDLE 
+state.IDLE 0 0 0 0 0 
+state.CHECK 0 0 0 1 1 
+state.D_OPEN 0 0 1 0 1 
+state.ALM 0 1 0 0 1 
+state.CONFIG 1 0 0 0 1 

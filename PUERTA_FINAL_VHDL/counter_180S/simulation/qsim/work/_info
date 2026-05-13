@@ -1,0 +1,85 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\altera\13.1\counter_180S\simulation\qsim
+vcounter_180S
+Z1 !s100 9E[QNUSQWZLdW6jB5^XnL0
+Z2 I:eLQMGSnBT4L3jhnAMY`B3
+Z3 VlBJ782e9FVR`OHKo<Rze]1
+Z4 dC:\altera\13.1\counter_180S\simulation\qsim
+Z5 w1775581224
+Z6 8counter_180S.vo
+Z7 Fcounter_180S.vo
+L0 31
+Z8 OV;L;10.1d;51
+r1
+31
+Z9 !s90 -work|work|counter_180S.vo|
+Z10 o-work work -O0
+Z11 ncounter_180@s
+!i10b 1
+!s85 0
+Z12 !s108 1775581225.776000
+Z13 !s107 counter_180S.vo|
+!s101 -O0
+vcounter_180S_vlg_check_tst
+!i10b 1
+!s100 Z_QM1aBaHG2cB?dTkUC>13
+I_JZeBHM1a6^J;CYfFgRjF1
+Z14 VUbT0g@`@XB];beJ_Q;iL32
+R4
+Z15 w1775581223
+Z16 8Waveform2.vwf.vt
+Z17 FWaveform2.vwf.vt
+L0 63
+R8
+r1
+!s85 0
+31
+Z18 !s108 1775581225.875000
+Z19 !s107 Waveform2.vwf.vt|
+Z20 !s90 -work|work|Waveform2.vwf.vt|
+!s101 -O0
+R10
+Z21 ncounter_180@s_vlg_check_tst
+vcounter_180S_vlg_sample_tst
+!i10b 1
+Z22 !s100 j[`CKlFKbKf<@QgA^g;aB3
+Z23 I8SOeni[8hhNVQ6MmhedZL2
+Z24 VnU[jQZboddNimAR[_C]`R2
+R4
+R15
+R16
+R17
+L0 29
+R8
+r1
+!s85 0
+31
+R18
+R19
+R20
+!s101 -O0
+R10
+Z25 ncounter_180@s_vlg_sample_tst
+vcounter_180S_vlg_vec_tst
+!i10b 1
+!s100 _[>>KED2=ioinnezUaQB72
+I0I@>;QKalagD>iKz=E0GV2
+Z26 V_Zi;33@lzPl6:kPaCJ>>a0
+R4
+R15
+R16
+R17
+L0 283
+R8
+r1
+!s85 0
+31
+R18
+R19
+R20
+!s101 -O0
+R10
+Z27 ncounter_180@s_vlg_vec_tst

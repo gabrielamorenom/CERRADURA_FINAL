@@ -1,0 +1,46 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity display_shift is
+    port(
+        data_in : in  std_logic_vector(15 downto 0);
+
+        HEX0 : out std_logic_vector(6 downto 0);
+        HEX1 : out std_logic_vector(6 downto 0);
+        HEX2 : out std_logic_vector(6 downto 0);
+        HEX3 : out std_logic_vector(6 downto 0)
+    );
+end entity;
+
+architecture arch of display_shift is
+
+    component hex7seg
+        port(
+            hex : in  std_logic_vector(3 downto 0);
+            seg : out std_logic_vector(6 downto 0)
+        );
+    end component;
+
+begin
+
+    U0: hex7seg port map(
+        hex => data_in(3 downto 0),
+        seg => HEX0
+    );
+
+    U1: hex7seg port map(
+        hex => data_in(7 downto 4),
+        seg => HEX1
+    );
+
+    U2: hex7seg port map(
+        hex => data_in(11 downto 8),
+        seg => HEX2
+    );
+
+    U3: hex7seg port map(
+        hex => data_in(15 downto 12),
+        seg => HEX3
+    );
+
+end architecture;

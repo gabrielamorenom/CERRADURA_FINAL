@@ -1,0 +1,53 @@
+LIBRARY IEEE;
+USE IEEE.STD_LOGIC_1164.all;
+USE IEEE.NUMERIC_STD.all;
+
+entity estado_sistema is
+    
+
+    port
+    (
+        
+        S1, S0    : in  std_LOGIC;
+        
+       enable : in std_LOGIC;
+        Display_0, Display_1, Display_2, Display_3: out std_logic_vector (6 downto 0)
+        
+    );
+end estado_sistema;
+
+
+
+architecture arch_estado_sistema of estado_sistema is
+
+    signal s: std_logic_vector (1 downto 0);
+
+begin
+ s<= S1 & S0;
+
+label_0: with s select
+    Display_0 <= "0000110" when "00", --e
+                    "1001110" when "01",--r
+                    "1001000" when "10",--n
+                     "1001110" when "11";--r
+                     
+                     
+label_1 :  with s select 
+Display_1 <= "1000111" when "00",
+             "1001110" when "01",
+                 "0000110" when "10",
+                 "1000111" when "11";
+                 
+label_2 :  with s select 
+Display_2 <= "0100001" when "00",
+             "0000110" when "01",
+                 "0001100" when "10",
+                 "0001000" when "11";
+                 
+label_3 :  with s select 
+Display_3 <= "1001111" when "00",
+             "1111111" when "01",
+                 "1000000" when "10",
+                 "1111111" when "11";
+                 
+end arch_estado_sistema;

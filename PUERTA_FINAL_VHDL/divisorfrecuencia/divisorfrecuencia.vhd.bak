@@ -1,0 +1,53 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity divisor_frecuencia is
+    generic(
+        DIV1 : integer := 25000000;
+        DIV2 : integer := 12500000
+    );
+    port(
+        clk   : in  std_logic;
+        reset : in  std_logic;
+        out1  : out std_logic;
+        out2  : out std_logic
+    );
+end divisor_frecuencia;
+
+architecture arch_divisor_frecuencia of divisor_frecuencia is
+    signal count1 : integer range 0 to DIV1-1 := 0;
+    signal count2 : integer range 0 to DIV2-1 := 0;
+    signal q1     : std_logic := '0';
+    signal q2     : std_logic := '0';
+begin
+
+    process(clk, reset)
+    begin
+        if reset = '1' then
+            count1 <= 0;
+            count2 <= 0;
+            q1 <= '0';
+            q2 <= '0';
+
+        elsif rising_edge(clk) then
+            if count1 = DIV1-1 then
+                count1 <= 0;
+                q1 <= not q1;
+            else
+                count1 <= count1 + 1;
+            end if;
+
+            if count2 = DIV2-1 then
+                count2 <= 0;
+                q2 <= not q2;
+            else
+                count2 <= count2 + 1;
+            end if;
+        end if;
+    end process;
+
+    out1 <= q1;
+    out2 <= q2;
+
+end arch_divisor_frecuencia;

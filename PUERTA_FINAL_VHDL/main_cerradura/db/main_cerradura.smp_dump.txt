@@ -1,0 +1,17 @@
+
+State Machine - |main_cerradura|FSM_ACCESOS:U_FSM|state
+Name state.CONFIG state.ALM state.D_OPEN state.ERR state.IDLE 
+state.IDLE 0 0 0 0 0 
+state.ERR 0 0 0 1 1 
+state.D_OPEN 0 0 1 0 1 
+state.ALM 0 1 0 0 1 
+state.CONFIG 1 0 0 0 1 
+
+State Machine - |main_cerradura|fsm_config:U_FSM_CONFIG|estado
+Name estado.MOSTRAR estado.ACTUALIZAR estado.EDIT_HORARIO estado.EDIT_CLAVE estado.ID_MODI estado.ID_USER 
+estado.ID_USER 0 0 0 0 0 0 
+estado.ID_MODI 0 0 0 0 1 1 
+estado.EDIT_CLAVE 0 0 0 1 0 1 
+estado.EDIT_HORARIO 0 0 1 0 0 1 
+estado.ACTUALIZAR 0 1 0 0 0 1 
+estado.MOSTRAR 1 0 0 0 0 1 

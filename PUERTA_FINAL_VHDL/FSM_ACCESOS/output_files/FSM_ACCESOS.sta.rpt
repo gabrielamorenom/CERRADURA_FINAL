@@ -1,0 +1,1071 @@
+TimeQuest Timing Analyzer report for FSM_ACCESOS
+Wed May 06 20:26:43 2026
+Quartus II 64-Bit Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow 1200mV 85C Model Fmax Summary
+  6. Timing Closure Recommendations
+  7. Slow 1200mV 85C Model Setup Summary
+  8. Slow 1200mV 85C Model Hold Summary
+  9. Slow 1200mV 85C Model Recovery Summary
+ 10. Slow 1200mV 85C Model Removal Summary
+ 11. Slow 1200mV 85C Model Minimum Pulse Width Summary
+ 12. Slow 1200mV 85C Model Setup: 'clk'
+ 13. Slow 1200mV 85C Model Hold: 'clk'
+ 14. Slow 1200mV 85C Model Minimum Pulse Width: 'clk'
+ 15. Setup Times
+ 16. Hold Times
+ 17. Clock to Output Times
+ 18. Minimum Clock to Output Times
+ 19. Slow 1200mV 85C Model Metastability Report
+ 20. Slow 1200mV 0C Model Fmax Summary
+ 21. Slow 1200mV 0C Model Setup Summary
+ 22. Slow 1200mV 0C Model Hold Summary
+ 23. Slow 1200mV 0C Model Recovery Summary
+ 24. Slow 1200mV 0C Model Removal Summary
+ 25. Slow 1200mV 0C Model Minimum Pulse Width Summary
+ 26. Slow 1200mV 0C Model Setup: 'clk'
+ 27. Slow 1200mV 0C Model Hold: 'clk'
+ 28. Slow 1200mV 0C Model Minimum Pulse Width: 'clk'
+ 29. Setup Times
+ 30. Hold Times
+ 31. Clock to Output Times
+ 32. Minimum Clock to Output Times
+ 33. Slow 1200mV 0C Model Metastability Report
+ 34. Fast 1200mV 0C Model Setup Summary
+ 35. Fast 1200mV 0C Model Hold Summary
+ 36. Fast 1200mV 0C Model Recovery Summary
+ 37. Fast 1200mV 0C Model Removal Summary
+ 38. Fast 1200mV 0C Model Minimum Pulse Width Summary
+ 39. Fast 1200mV 0C Model Setup: 'clk'
+ 40. Fast 1200mV 0C Model Hold: 'clk'
+ 41. Fast 1200mV 0C Model Minimum Pulse Width: 'clk'
+ 42. Setup Times
+ 43. Hold Times
+ 44. Clock to Output Times
+ 45. Minimum Clock to Output Times
+ 46. Fast 1200mV 0C Model Metastability Report
+ 47. Multicorner Timing Analysis Summary
+ 48. Setup Times
+ 49. Hold Times
+ 50. Clock to Output Times
+ 51. Minimum Clock to Output Times
+ 52. Board Trace Model Assignments
+ 53. Input Transition Times
+ 54. Slow Corner Signal Integrity Metrics
+ 55. Fast Corner Signal Integrity Metrics
+ 56. Setup Transfers
+ 57. Hold Transfers
+ 58. Report TCCS
+ 59. Report RSKM
+ 60. Unconstrained Paths
+ 61. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                       ;
++--------------------+----------------------------------------------------+
+; Quartus II Version ; Version 13.1.0 Build 162 10/23/2013 SJ Web Edition ;
+; Revision Name      ; FSM_ACCESOS                                        ;
+; Device Family      ; Cyclone III                                        ;
+; Device Name        ; EP3C16F484C6                                       ;
+; Timing Models      ; Final                                              ;
+; Delay Model        ; Combined                                           ;
+; Rise/Fall Delays   ; Enabled                                            ;
++--------------------+----------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 12     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; clk        ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Fmax Summary                                                                        ;
++------------+-----------------+------------+---------------------------------------------------------------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note                                                          ;
++------------+-----------------+------------+---------------------------------------------------------------+
+; 527.98 MHz ; 250.0 MHz       ; clk        ; limit due to minimum period restriction (max I/O toggle rate) ;
++------------+-----------------+------------+---------------------------------------------------------------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
+----------------------------------
+; Timing Closure Recommendations ;
+----------------------------------
+HTML report is unavailable in plain text report export.
+
+
++-------------------------------------+
+; Slow 1200mV 85C Model Setup Summary ;
++-------+--------+--------------------+
+; Clock ; Slack  ; End Point TNS      ;
++-------+--------+--------------------+
+; clk   ; -0.894 ; -3.498             ;
++-------+--------+--------------------+
+
+
++------------------------------------+
+; Slow 1200mV 85C Model Hold Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 0.344 ; 0.000              ;
++-------+-------+--------------------+
+
+
+------------------------------------------
+; Slow 1200mV 85C Model Recovery Summary ;
+------------------------------------------
+No paths to report.
+
+
+-----------------------------------------
+; Slow 1200mV 85C Model Removal Summary ;
+-----------------------------------------
+No paths to report.
+
+
++---------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width Summary ;
++-------+--------+----------------------------------+
+; Clock ; Slack  ; End Point TNS                    ;
++-------+--------+----------------------------------+
+; clk   ; -3.000 ; -10.000                          ;
++-------+--------+----------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Setup: 'clk'                                                                         ;
++--------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node    ; To Node      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; -0.894 ; state.CONFIG ; state.CONFIG ; clk          ; clk         ; 1.000        ; -0.061     ; 1.828      ;
+; -0.864 ; state.CONFIG ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.061     ; 1.798      ;
+; -0.840 ; state.IDLE   ; state.CONFIG ; clk          ; clk         ; 1.000        ; -0.061     ; 1.774      ;
+; -0.826 ; state.CHECK  ; state.CONFIG ; clk          ; clk         ; 1.000        ; -0.061     ; 1.760      ;
+; -0.798 ; state.D_OPEN ; state.CONFIG ; clk          ; clk         ; 1.000        ; -0.061     ; 1.732      ;
+; -0.779 ; state.IDLE   ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.061     ; 1.713      ;
+; -0.765 ; state.D_OPEN ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.061     ; 1.699      ;
+; -0.704 ; state.CHECK  ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.061     ; 1.638      ;
+; -0.557 ; intentos[1]  ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.061     ; 1.491      ;
+; -0.544 ; state.CONFIG ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.290      ; 1.829      ;
+; -0.490 ; state.IDLE   ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.290      ; 1.775      ;
+; -0.477 ; state.CHECK  ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.290      ; 1.762      ;
+; -0.449 ; state.D_OPEN ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.290      ; 1.734      ;
+; -0.379 ; state.CHECK  ; state.CHECK  ; clk          ; clk         ; 1.000        ; -0.061     ; 1.313      ;
+; -0.375 ; intentos[1]  ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.290      ; 1.660      ;
+; -0.361 ; state.CHECK  ; intentos[0]  ; clk          ; clk         ; 1.000        ; -0.062     ; 1.294      ;
+; -0.361 ; state.CHECK  ; intentos[1]  ; clk          ; clk         ; 1.000        ; -0.062     ; 1.294      ;
+; -0.340 ; state.IDLE   ; state.CHECK  ; clk          ; clk         ; 1.000        ; -0.061     ; 1.274      ;
+; -0.095 ; state.CHECK  ; state.D_OPEN ; clk          ; clk         ; 1.000        ; -0.061     ; 1.029      ;
+; 0.215  ; intentos[1]  ; intentos[0]  ; clk          ; clk         ; 1.000        ; -0.062     ; 0.718      ;
+; 0.225  ; intentos[0]  ; intentos[1]  ; clk          ; clk         ; 1.000        ; -0.062     ; 0.708      ;
+; 0.274  ; intentos[0]  ; intentos[0]  ; clk          ; clk         ; 1.000        ; -0.062     ; 0.659      ;
+; 0.282  ; state.ALM    ; state.ALM    ; clk          ; clk         ; 1.000        ; -0.076     ; 0.637      ;
+; 0.296  ; intentos[1]  ; intentos[1]  ; clk          ; clk         ; 1.000        ; -0.062     ; 0.637      ;
+; 0.297  ; state.D_OPEN ; state.D_OPEN ; clk          ; clk         ; 1.000        ; -0.061     ; 0.637      ;
++--------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Hold: 'clk'                                                                         ;
++-------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node    ; To Node      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; 0.344 ; state.ALM    ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.076      ; 0.577      ;
+; 0.358 ; intentos[1]  ; intentos[1]  ; clk          ; clk         ; 0.000        ; 0.062      ; 0.577      ;
+; 0.359 ; state.CONFIG ; state.CONFIG ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; state.D_OPEN ; state.D_OPEN ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.361 ; intentos[0]  ; intentos[0]  ; clk          ; clk         ; 0.000        ; 0.062      ; 0.580      ;
+; 0.393 ; intentos[0]  ; intentos[1]  ; clk          ; clk         ; 0.000        ; 0.062      ; 0.612      ;
+; 0.401 ; intentos[1]  ; intentos[0]  ; clk          ; clk         ; 0.000        ; 0.062      ; 0.620      ;
+; 0.592 ; state.CHECK  ; state.D_OPEN ; clk          ; clk         ; 0.000        ; 0.061      ; 0.810      ;
+; 0.649 ; state.D_OPEN ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.427      ; 1.233      ;
+; 0.774 ; state.IDLE   ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.427      ; 1.358      ;
+; 0.804 ; state.CHECK  ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.427      ; 1.388      ;
+; 0.848 ; intentos[1]  ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.428      ; 1.433      ;
+; 0.956 ; state.IDLE   ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.061      ; 1.174      ;
+; 0.957 ; state.IDLE   ; state.CHECK  ; clk          ; clk         ; 0.000        ; 0.061      ; 1.175      ;
+; 1.001 ; state.D_OPEN ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.061      ; 1.219      ;
+; 1.002 ; state.CHECK  ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.061      ; 1.220      ;
+; 1.003 ; state.CHECK  ; state.CHECK  ; clk          ; clk         ; 0.000        ; 0.061      ; 1.221      ;
+; 1.013 ; state.D_OPEN ; state.CONFIG ; clk          ; clk         ; 0.000        ; 0.061      ; 1.231      ;
+; 1.027 ; state.IDLE   ; state.CONFIG ; clk          ; clk         ; 0.000        ; 0.061      ; 1.245      ;
+; 1.064 ; state.CHECK  ; state.CONFIG ; clk          ; clk         ; 0.000        ; 0.061      ; 1.282      ;
+; 1.067 ; intentos[1]  ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.062      ; 1.286      ;
+; 1.077 ; state.CONFIG ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.427      ; 1.661      ;
+; 1.091 ; state.CHECK  ; intentos[0]  ; clk          ; clk         ; 0.000        ; 0.061      ; 1.309      ;
+; 1.091 ; state.CHECK  ; intentos[1]  ; clk          ; clk         ; 0.000        ; 0.061      ; 1.309      ;
+; 1.411 ; state.CONFIG ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.061      ; 1.629      ;
++-------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width: 'clk'                                                           ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                    ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------+
+; -3.000 ; 1.000        ; 4.000          ; Port Rate        ; clk   ; Rise       ; clk                       ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; intentos[0]               ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; intentos[1]               ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.ALM                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.CHECK               ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.CONFIG              ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.D_OPEN              ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.IDLE                ;
+; 0.168  ; 0.352        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.ALM                 ;
+; 0.186  ; 0.370        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; intentos[0]               ;
+; 0.186  ; 0.370        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; intentos[1]               ;
+; 0.186  ; 0.370        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.CHECK               ;
+; 0.186  ; 0.370        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.CONFIG              ;
+; 0.186  ; 0.370        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.D_OPEN              ;
+; 0.186  ; 0.370        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.IDLE                ;
+; 0.330  ; 0.330        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.ALM|clk             ;
+; 0.339  ; 0.339        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~input|o               ;
+; 0.347  ; 0.347        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; intentos[0]|clk           ;
+; 0.347  ; 0.347        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; intentos[1]|clk           ;
+; 0.348  ; 0.348        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.CHECK|clk           ;
+; 0.348  ; 0.348        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.CONFIG|clk          ;
+; 0.348  ; 0.348        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.D_OPEN|clk          ;
+; 0.348  ; 0.348        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.IDLE|clk            ;
+; 0.356  ; 0.356        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~inputclkctrl|inclk[0] ;
+; 0.356  ; 0.356        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~inputclkctrl|outclk   ;
+; 0.412  ; 0.628        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.CHECK               ;
+; 0.412  ; 0.628        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.CONFIG              ;
+; 0.412  ; 0.628        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.D_OPEN              ;
+; 0.412  ; 0.628        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.IDLE                ;
+; 0.413  ; 0.629        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; intentos[0]               ;
+; 0.413  ; 0.629        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; intentos[1]               ;
+; 0.430  ; 0.646        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.ALM                 ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~input|i               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~input|i               ;
+; 0.643  ; 0.643        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~inputclkctrl|inclk[0] ;
+; 0.643  ; 0.643        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~inputclkctrl|outclk   ;
+; 0.652  ; 0.652        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; intentos[0]|clk           ;
+; 0.652  ; 0.652        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; intentos[1]|clk           ;
+; 0.652  ; 0.652        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.CHECK|clk           ;
+; 0.652  ; 0.652        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.CONFIG|clk          ;
+; 0.652  ; 0.652        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.D_OPEN|clk          ;
+; 0.652  ; 0.652        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.IDLE|clk            ;
+; 0.661  ; 0.661        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~input|o               ;
+; 0.670  ; 0.670        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.ALM|clk             ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------+
+
+
++---------------------------------------------------------------------------+
+; Setup Times                                                               ;
++---------------+------------+-------+-------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++---------------+------------+-------+-------+------------+-----------------+
+; acceso_ok     ; clk        ; 1.909 ; 2.408 ; Rise       ; clk             ;
+; digits_ok     ; clk        ; 2.495 ; 2.864 ; Rise       ; clk             ;
+; modo_admin    ; clk        ; 2.664 ; 3.072 ; Rise       ; clk             ;
+; sensor_puerta ; clk        ; 2.539 ; 2.923 ; Rise       ; clk             ;
+; tecla_valida  ; clk        ; 2.321 ; 2.766 ; Rise       ; clk             ;
++---------------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Hold Times                                                                  ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; acceso_ok     ; clk        ; -0.938 ; -1.369 ; Rise       ; clk             ;
+; digits_ok     ; clk        ; -1.202 ; -1.593 ; Rise       ; clk             ;
+; modo_admin    ; clk        ; -1.281 ; -1.677 ; Rise       ; clk             ;
+; sensor_puerta ; clk        ; -1.037 ; -1.430 ; Rise       ; clk             ;
+; tecla_valida  ; clk        ; -1.536 ; -1.970 ; Rise       ; clk             ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Clock to Output Times                                                        ;
++------------------+------------+-------+-------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------+------------+-------+-------+------------+-----------------+
+; S0               ; clk        ; 6.660 ; 6.722 ; Rise       ; clk             ;
+; S1               ; clk        ; 6.404 ; 6.456 ; Rise       ; clk             ;
+; alarma_enable    ; clk        ; 6.031 ; 6.074 ; Rise       ; clk             ;
+; intentos_out[*]  ; clk        ; 5.696 ; 5.735 ; Rise       ; clk             ;
+;  intentos_out[0] ; clk        ; 5.696 ; 5.735 ; Rise       ; clk             ;
+;  intentos_out[1] ; clk        ; 5.410 ; 5.430 ; Rise       ; clk             ;
+; servo_enable     ; clk        ; 5.428 ; 5.446 ; Rise       ; clk             ;
++------------------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                ;
++------------------+------------+-------+-------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------+------------+-------+-------+------------+-----------------+
+; S0               ; clk        ; 5.878 ; 5.924 ; Rise       ; clk             ;
+; S1               ; clk        ; 5.888 ; 5.919 ; Rise       ; clk             ;
+; alarma_enable    ; clk        ; 5.900 ; 5.941 ; Rise       ; clk             ;
+; intentos_out[*]  ; clk        ; 5.304 ; 5.323 ; Rise       ; clk             ;
+;  intentos_out[0] ; clk        ; 5.578 ; 5.615 ; Rise       ; clk             ;
+;  intentos_out[1] ; clk        ; 5.304 ; 5.323 ; Rise       ; clk             ;
+; servo_enable     ; clk        ; 5.322 ; 5.339 ; Rise       ; clk             ;
++------------------+------------+-------+-------+------------+-----------------+
+
+
+----------------------------------------------
+; Slow 1200mV 85C Model Metastability Report ;
+----------------------------------------------
+No synchronizer chains to report.
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Fmax Summary                                                                         ;
++------------+-----------------+------------+---------------------------------------------------------------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note                                                          ;
++------------+-----------------+------------+---------------------------------------------------------------+
+; 588.58 MHz ; 250.0 MHz       ; clk        ; limit due to minimum period restriction (max I/O toggle rate) ;
++------------+-----------------+------------+---------------------------------------------------------------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++------------------------------------+
+; Slow 1200mV 0C Model Setup Summary ;
++-------+--------+-------------------+
+; Clock ; Slack  ; End Point TNS     ;
++-------+--------+-------------------+
+; clk   ; -0.699 ; -2.455            ;
++-------+--------+-------------------+
+
+
++-----------------------------------+
+; Slow 1200mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; clk   ; 0.299 ; 0.000             ;
++-------+-------+-------------------+
+
+
+-----------------------------------------
+; Slow 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Slow 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width Summary ;
++-------+--------+---------------------------------+
+; Clock ; Slack  ; End Point TNS                   ;
++-------+--------+---------------------------------+
+; clk   ; -3.000 ; -10.000                         ;
++-------+--------+---------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Setup: 'clk'                                                                          ;
++--------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node    ; To Node      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; -0.699 ; state.CONFIG ; state.CONFIG ; clk          ; clk         ; 1.000        ; -0.055     ; 1.639      ;
+; -0.674 ; state.CONFIG ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.055     ; 1.614      ;
+; -0.646 ; state.IDLE   ; state.CONFIG ; clk          ; clk         ; 1.000        ; -0.055     ; 1.586      ;
+; -0.626 ; state.CHECK  ; state.CONFIG ; clk          ; clk         ; 1.000        ; -0.055     ; 1.566      ;
+; -0.614 ; state.D_OPEN ; state.CONFIG ; clk          ; clk         ; 1.000        ; -0.055     ; 1.554      ;
+; -0.592 ; state.D_OPEN ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.055     ; 1.532      ;
+; -0.587 ; state.IDLE   ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.055     ; 1.527      ;
+; -0.536 ; state.CHECK  ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.055     ; 1.476      ;
+; -0.381 ; state.CONFIG ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.264      ; 1.640      ;
+; -0.378 ; intentos[1]  ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.054     ; 1.319      ;
+; -0.328 ; state.IDLE   ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.264      ; 1.587      ;
+; -0.309 ; state.CHECK  ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.264      ; 1.568      ;
+; -0.297 ; state.D_OPEN ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.264      ; 1.556      ;
+; -0.239 ; state.CHECK  ; state.CHECK  ; clk          ; clk         ; 1.000        ; -0.055     ; 1.179      ;
+; -0.231 ; state.CHECK  ; intentos[0]  ; clk          ; clk         ; 1.000        ; -0.055     ; 1.171      ;
+; -0.231 ; state.CHECK  ; intentos[1]  ; clk          ; clk         ; 1.000        ; -0.055     ; 1.171      ;
+; -0.208 ; intentos[1]  ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.265      ; 1.468      ;
+; -0.206 ; state.IDLE   ; state.CHECK  ; clk          ; clk         ; 1.000        ; -0.055     ; 1.146      ;
+; 0.028  ; state.CHECK  ; state.D_OPEN ; clk          ; clk         ; 1.000        ; -0.055     ; 0.912      ;
+; 0.304  ; intentos[1]  ; intentos[0]  ; clk          ; clk         ; 1.000        ; -0.054     ; 0.637      ;
+; 0.313  ; intentos[0]  ; intentos[1]  ; clk          ; clk         ; 1.000        ; -0.054     ; 0.628      ;
+; 0.358  ; intentos[0]  ; intentos[0]  ; clk          ; clk         ; 1.000        ; -0.054     ; 0.583      ;
+; 0.365  ; state.ALM    ; state.ALM    ; clk          ; clk         ; 1.000        ; -0.068     ; 0.562      ;
+; 0.378  ; state.D_OPEN ; state.D_OPEN ; clk          ; clk         ; 1.000        ; -0.055     ; 0.562      ;
+; 0.379  ; intentos[1]  ; intentos[1]  ; clk          ; clk         ; 1.000        ; -0.054     ; 0.562      ;
++--------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Hold: 'clk'                                                                          ;
++-------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node    ; To Node      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; 0.299 ; state.ALM    ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.068      ; 0.511      ;
+; 0.312 ; state.CONFIG ; state.CONFIG ; clk          ; clk         ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; state.D_OPEN ; state.D_OPEN ; clk          ; clk         ; 0.000        ; 0.055      ; 0.511      ;
+; 0.313 ; intentos[1]  ; intentos[1]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.321 ; intentos[0]  ; intentos[0]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.519      ;
+; 0.358 ; intentos[0]  ; intentos[1]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.556      ;
+; 0.363 ; intentos[1]  ; intentos[0]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.561      ;
+; 0.528 ; state.CHECK  ; state.D_OPEN ; clk          ; clk         ; 0.000        ; 0.055      ; 0.727      ;
+; 0.574 ; state.D_OPEN ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.387      ; 1.105      ;
+; 0.678 ; state.IDLE   ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.387      ; 1.209      ;
+; 0.742 ; state.CHECK  ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.387      ; 1.273      ;
+; 0.775 ; intentos[1]  ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.387      ; 1.306      ;
+; 0.848 ; state.IDLE   ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.055      ; 1.047      ;
+; 0.850 ; state.IDLE   ; state.CHECK  ; clk          ; clk         ; 0.000        ; 0.055      ; 1.049      ;
+; 0.894 ; state.D_OPEN ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.055      ; 1.093      ;
+; 0.904 ; state.D_OPEN ; state.CONFIG ; clk          ; clk         ; 0.000        ; 0.055      ; 1.103      ;
+; 0.908 ; state.IDLE   ; state.CONFIG ; clk          ; clk         ; 0.000        ; 0.055      ; 1.107      ;
+; 0.909 ; state.CHECK  ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.055      ; 1.108      ;
+; 0.911 ; state.CHECK  ; state.CHECK  ; clk          ; clk         ; 0.000        ; 0.055      ; 1.110      ;
+; 0.960 ; state.CHECK  ; state.CONFIG ; clk          ; clk         ; 0.000        ; 0.055      ; 1.159      ;
+; 0.963 ; state.CONFIG ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.387      ; 1.494      ;
+; 0.972 ; intentos[1]  ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.055      ; 1.171      ;
+; 0.992 ; state.CHECK  ; intentos[0]  ; clk          ; clk         ; 0.000        ; 0.054      ; 1.190      ;
+; 0.992 ; state.CHECK  ; intentos[1]  ; clk          ; clk         ; 0.000        ; 0.054      ; 1.190      ;
+; 1.269 ; state.CONFIG ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.055      ; 1.468      ;
++-------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width: 'clk'                                                            ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                    ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------+
+; -3.000 ; 1.000        ; 4.000          ; Port Rate        ; clk   ; Rise       ; clk                       ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; intentos[0]               ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; intentos[1]               ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.ALM                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.CHECK               ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.CONFIG              ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.D_OPEN              ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.IDLE                ;
+; 0.180  ; 0.364        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.ALM                 ;
+; 0.184  ; 0.368        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.CHECK               ;
+; 0.184  ; 0.368        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.CONFIG              ;
+; 0.184  ; 0.368        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.D_OPEN              ;
+; 0.184  ; 0.368        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.IDLE                ;
+; 0.185  ; 0.369        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; intentos[0]               ;
+; 0.185  ; 0.369        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; intentos[1]               ;
+; 0.339  ; 0.339        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~input|o               ;
+; 0.340  ; 0.340        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.ALM|clk             ;
+; 0.344  ; 0.344        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.CHECK|clk           ;
+; 0.344  ; 0.344        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.CONFIG|clk          ;
+; 0.344  ; 0.344        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.D_OPEN|clk          ;
+; 0.344  ; 0.344        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.IDLE|clk            ;
+; 0.345  ; 0.345        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; intentos[0]|clk           ;
+; 0.345  ; 0.345        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; intentos[1]|clk           ;
+; 0.348  ; 0.348        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~inputclkctrl|inclk[0] ;
+; 0.348  ; 0.348        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~inputclkctrl|outclk   ;
+; 0.414  ; 0.630        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.CHECK               ;
+; 0.414  ; 0.630        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.CONFIG              ;
+; 0.414  ; 0.630        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.D_OPEN              ;
+; 0.414  ; 0.630        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.IDLE                ;
+; 0.415  ; 0.631        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; intentos[0]               ;
+; 0.415  ; 0.631        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; intentos[1]               ;
+; 0.419  ; 0.635        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.ALM                 ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~input|i               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~input|i               ;
+; 0.651  ; 0.651        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~inputclkctrl|inclk[0] ;
+; 0.651  ; 0.651        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~inputclkctrl|outclk   ;
+; 0.654  ; 0.654        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.CHECK|clk           ;
+; 0.654  ; 0.654        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.CONFIG|clk          ;
+; 0.654  ; 0.654        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.D_OPEN|clk          ;
+; 0.654  ; 0.654        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.IDLE|clk            ;
+; 0.655  ; 0.655        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; intentos[0]|clk           ;
+; 0.655  ; 0.655        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; intentos[1]|clk           ;
+; 0.659  ; 0.659        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.ALM|clk             ;
+; 0.661  ; 0.661        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~input|o               ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------+
+
+
++---------------------------------------------------------------------------+
+; Setup Times                                                               ;
++---------------+------------+-------+-------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++---------------+------------+-------+-------+------------+-----------------+
+; acceso_ok     ; clk        ; 1.622 ; 2.036 ; Rise       ; clk             ;
+; digits_ok     ; clk        ; 2.148 ; 2.454 ; Rise       ; clk             ;
+; modo_admin    ; clk        ; 2.301 ; 2.646 ; Rise       ; clk             ;
+; sensor_puerta ; clk        ; 2.184 ; 2.497 ; Rise       ; clk             ;
+; tecla_valida  ; clk        ; 1.986 ; 2.366 ; Rise       ; clk             ;
++---------------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Hold Times                                                                  ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; acceso_ok     ; clk        ; -0.749 ; -1.115 ; Rise       ; clk             ;
+; digits_ok     ; clk        ; -0.995 ; -1.329 ; Rise       ; clk             ;
+; modo_admin    ; clk        ; -1.065 ; -1.401 ; Rise       ; clk             ;
+; sensor_puerta ; clk        ; -0.836 ; -1.173 ; Rise       ; clk             ;
+; tecla_valida  ; clk        ; -1.284 ; -1.654 ; Rise       ; clk             ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Clock to Output Times                                                        ;
++------------------+------------+-------+-------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------+------------+-------+-------+------------+-----------------+
+; S0               ; clk        ; 6.303 ; 6.313 ; Rise       ; clk             ;
+; S1               ; clk        ; 6.067 ; 6.069 ; Rise       ; clk             ;
+; alarma_enable    ; clk        ; 5.728 ; 5.735 ; Rise       ; clk             ;
+; intentos_out[*]  ; clk        ; 5.430 ; 5.419 ; Rise       ; clk             ;
+;  intentos_out[0] ; clk        ; 5.430 ; 5.419 ; Rise       ; clk             ;
+;  intentos_out[1] ; clk        ; 5.163 ; 5.150 ; Rise       ; clk             ;
+; servo_enable     ; clk        ; 5.183 ; 5.168 ; Rise       ; clk             ;
++------------------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                ;
++------------------+------------+-------+-------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------+------------+-------+-------+------------+-----------------+
+; S0               ; clk        ; 5.589 ; 5.592 ; Rise       ; clk             ;
+; S1               ; clk        ; 5.599 ; 5.583 ; Rise       ; clk             ;
+; alarma_enable    ; clk        ; 5.610 ; 5.616 ; Rise       ; clk             ;
+; intentos_out[*]  ; clk        ; 5.070 ; 5.057 ; Rise       ; clk             ;
+;  intentos_out[0] ; clk        ; 5.325 ; 5.314 ; Rise       ; clk             ;
+;  intentos_out[1] ; clk        ; 5.070 ; 5.057 ; Rise       ; clk             ;
+; servo_enable     ; clk        ; 5.088 ; 5.073 ; Rise       ; clk             ;
++------------------+------------+-------+-------+------------+-----------------+
+
+
+---------------------------------------------
+; Slow 1200mV 0C Model Metastability Report ;
+---------------------------------------------
+No synchronizer chains to report.
+
+
++------------------------------------+
+; Fast 1200mV 0C Model Setup Summary ;
++-------+--------+-------------------+
+; Clock ; Slack  ; End Point TNS     ;
++-------+--------+-------------------+
+; clk   ; -0.050 ; -0.080            ;
++-------+--------+-------------------+
+
+
++-----------------------------------+
+; Fast 1200mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; clk   ; 0.180 ; 0.000             ;
++-------+-------+-------------------+
+
+
+-----------------------------------------
+; Fast 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Fast 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width Summary ;
++-------+--------+---------------------------------+
+; Clock ; Slack  ; End Point TNS                   ;
++-------+--------+---------------------------------+
+; clk   ; -3.000 ; -10.421                         ;
++-------+--------+---------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Setup: 'clk'                                                                          ;
++--------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node    ; To Node      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; -0.050 ; state.CONFIG ; state.CONFIG ; clk          ; clk         ; 1.000        ; -0.036     ; 1.001      ;
+; -0.030 ; state.CONFIG ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.036     ; 0.981      ;
+; -0.026 ; state.IDLE   ; state.CONFIG ; clk          ; clk         ; 1.000        ; -0.036     ; 0.977      ;
+; -0.014 ; state.CHECK  ; state.CONFIG ; clk          ; clk         ; 1.000        ; -0.036     ; 0.965      ;
+; 0.016  ; state.D_OPEN ; state.CONFIG ; clk          ; clk         ; 1.000        ; -0.036     ; 0.935      ;
+; 0.021  ; state.IDLE   ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.036     ; 0.930      ;
+; 0.036  ; state.D_OPEN ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.036     ; 0.915      ;
+; 0.060  ; state.CHECK  ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.036     ; 0.891      ;
+; 0.127  ; intentos[1]  ; state.IDLE   ; clk          ; clk         ; 1.000        ; -0.035     ; 0.825      ;
+; 0.139  ; state.CONFIG ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.153      ; 1.001      ;
+; 0.163  ; state.IDLE   ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.153      ; 0.977      ;
+; 0.173  ; state.CHECK  ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.153      ; 0.967      ;
+; 0.203  ; state.D_OPEN ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.153      ; 0.937      ;
+; 0.223  ; intentos[1]  ; state.ALM    ; clk          ; clk         ; 1.000        ; 0.154      ; 0.918      ;
+; 0.236  ; state.CHECK  ; intentos[0]  ; clk          ; clk         ; 1.000        ; -0.036     ; 0.715      ;
+; 0.236  ; state.CHECK  ; intentos[1]  ; clk          ; clk         ; 1.000        ; -0.036     ; 0.715      ;
+; 0.237  ; state.CHECK  ; state.CHECK  ; clk          ; clk         ; 1.000        ; -0.036     ; 0.714      ;
+; 0.265  ; state.IDLE   ; state.CHECK  ; clk          ; clk         ; 1.000        ; -0.036     ; 0.686      ;
+; 0.385  ; state.CHECK  ; state.D_OPEN ; clk          ; clk         ; 1.000        ; -0.036     ; 0.566      ;
+; 0.562  ; intentos[1]  ; intentos[0]  ; clk          ; clk         ; 1.000        ; -0.035     ; 0.390      ;
+; 0.567  ; intentos[0]  ; intentos[1]  ; clk          ; clk         ; 1.000        ; -0.035     ; 0.385      ;
+; 0.593  ; intentos[0]  ; intentos[0]  ; clk          ; clk         ; 1.000        ; -0.035     ; 0.359      ;
+; 0.594  ; state.ALM    ; state.ALM    ; clk          ; clk         ; 1.000        ; -0.043     ; 0.350      ;
+; 0.601  ; state.D_OPEN ; state.D_OPEN ; clk          ; clk         ; 1.000        ; -0.036     ; 0.350      ;
+; 0.602  ; intentos[1]  ; intentos[1]  ; clk          ; clk         ; 1.000        ; -0.035     ; 0.350      ;
++--------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Hold: 'clk'                                                                          ;
++-------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node    ; To Node      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+; 0.180 ; state.ALM    ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.043      ; 0.307      ;
+; 0.187 ; state.CONFIG ; state.CONFIG ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; state.D_OPEN ; state.D_OPEN ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.188 ; intentos[1]  ; intentos[1]  ; clk          ; clk         ; 0.000        ; 0.035      ; 0.307      ;
+; 0.195 ; intentos[0]  ; intentos[0]  ; clk          ; clk         ; 0.000        ; 0.035      ; 0.314      ;
+; 0.206 ; intentos[0]  ; intentos[1]  ; clk          ; clk         ; 0.000        ; 0.035      ; 0.325      ;
+; 0.211 ; intentos[1]  ; intentos[0]  ; clk          ; clk         ; 0.000        ; 0.035      ; 0.330      ;
+; 0.317 ; state.CHECK  ; state.D_OPEN ; clk          ; clk         ; 0.000        ; 0.036      ; 0.437      ;
+; 0.363 ; state.D_OPEN ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.232      ; 0.679      ;
+; 0.419 ; state.CHECK  ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.232      ; 0.735      ;
+; 0.433 ; state.IDLE   ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.232      ; 0.749      ;
+; 0.452 ; intentos[1]  ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.232      ; 0.768      ;
+; 0.518 ; state.IDLE   ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.036      ; 0.638      ;
+; 0.520 ; state.IDLE   ; state.CHECK  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.640      ;
+; 0.536 ; state.CHECK  ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.036      ; 0.656      ;
+; 0.538 ; state.CHECK  ; state.CHECK  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.658      ;
+; 0.549 ; state.D_OPEN ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.036      ; 0.669      ;
+; 0.557 ; state.D_OPEN ; state.CONFIG ; clk          ; clk         ; 0.000        ; 0.036      ; 0.677      ;
+; 0.562 ; intentos[1]  ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.036      ; 0.682      ;
+; 0.563 ; state.IDLE   ; state.CONFIG ; clk          ; clk         ; 0.000        ; 0.036      ; 0.683      ;
+; 0.575 ; state.CHECK  ; state.CONFIG ; clk          ; clk         ; 0.000        ; 0.036      ; 0.695      ;
+; 0.576 ; state.CONFIG ; state.ALM    ; clk          ; clk         ; 0.000        ; 0.232      ; 0.892      ;
+; 0.584 ; state.CHECK  ; intentos[0]  ; clk          ; clk         ; 0.000        ; 0.035      ; 0.703      ;
+; 0.584 ; state.CHECK  ; intentos[1]  ; clk          ; clk         ; 0.000        ; 0.035      ; 0.703      ;
+; 0.752 ; state.CONFIG ; state.IDLE   ; clk          ; clk         ; 0.000        ; 0.036      ; 0.872      ;
++-------+--------------+--------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width: 'clk'                                                            ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                    ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------+
+; -3.000 ; 1.000        ; 4.000          ; Port Rate        ; clk   ; Rise       ; clk                       ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; intentos[0]               ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; intentos[1]               ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.ALM                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.CHECK               ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.CONFIG              ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.D_OPEN              ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; clk   ; Rise       ; state.IDLE                ;
+; -0.085 ; 0.099        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.ALM                 ;
+; -0.056 ; 0.128        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; intentos[0]               ;
+; -0.056 ; 0.128        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; intentos[1]               ;
+; -0.056 ; 0.128        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.CHECK               ;
+; -0.056 ; 0.128        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.CONFIG              ;
+; -0.056 ; 0.128        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.D_OPEN              ;
+; -0.056 ; 0.128        ; 0.184          ; Low Pulse Width  ; clk   ; Rise       ; state.IDLE                ;
+; 0.095  ; 0.095        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.ALM|clk             ;
+; 0.118  ; 0.118        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~input|o               ;
+; 0.123  ; 0.123        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; intentos[0]|clk           ;
+; 0.123  ; 0.123        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; intentos[1]|clk           ;
+; 0.123  ; 0.123        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.CHECK|clk           ;
+; 0.123  ; 0.123        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.CONFIG|clk          ;
+; 0.123  ; 0.123        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.D_OPEN|clk          ;
+; 0.123  ; 0.123        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; state.IDLE|clk            ;
+; 0.132  ; 0.132        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~inputclkctrl|inclk[0] ;
+; 0.132  ; 0.132        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~inputclkctrl|outclk   ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~input|i               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk~input|i               ;
+; 0.655  ; 0.871        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; intentos[0]               ;
+; 0.655  ; 0.871        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; intentos[1]               ;
+; 0.655  ; 0.871        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.CHECK               ;
+; 0.655  ; 0.871        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.CONFIG              ;
+; 0.655  ; 0.871        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.D_OPEN              ;
+; 0.655  ; 0.871        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.IDLE                ;
+; 0.682  ; 0.898        ; 0.216          ; High Pulse Width ; clk   ; Rise       ; state.ALM                 ;
+; 0.867  ; 0.867        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~inputclkctrl|inclk[0] ;
+; 0.867  ; 0.867        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~inputclkctrl|outclk   ;
+; 0.876  ; 0.876        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; intentos[0]|clk           ;
+; 0.876  ; 0.876        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; intentos[1]|clk           ;
+; 0.876  ; 0.876        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.CHECK|clk           ;
+; 0.876  ; 0.876        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.CONFIG|clk          ;
+; 0.876  ; 0.876        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.D_OPEN|clk          ;
+; 0.876  ; 0.876        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.IDLE|clk            ;
+; 0.882  ; 0.882        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk~input|o               ;
+; 0.904  ; 0.904        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; state.ALM|clk             ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------+
+
+
++---------------------------------------------------------------------------+
+; Setup Times                                                               ;
++---------------+------------+-------+-------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++---------------+------------+-------+-------+------------+-----------------+
+; acceso_ok     ; clk        ; 1.044 ; 1.647 ; Rise       ; clk             ;
+; digits_ok     ; clk        ; 1.370 ; 1.915 ; Rise       ; clk             ;
+; modo_admin    ; clk        ; 1.484 ; 2.037 ; Rise       ; clk             ;
+; sensor_puerta ; clk        ; 1.388 ; 1.954 ; Rise       ; clk             ;
+; tecla_valida  ; clk        ; 1.260 ; 1.844 ; Rise       ; clk             ;
++---------------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Hold Times                                                                  ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; acceso_ok     ; clk        ; -0.495 ; -1.064 ; Rise       ; clk             ;
+; digits_ok     ; clk        ; -0.656 ; -1.211 ; Rise       ; clk             ;
+; modo_admin    ; clk        ; -0.709 ; -1.272 ; Rise       ; clk             ;
+; sensor_puerta ; clk        ; -0.559 ; -1.126 ; Rise       ; clk             ;
+; tecla_valida  ; clk        ; -0.826 ; -1.402 ; Rise       ; clk             ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Clock to Output Times                                                        ;
++------------------+------------+-------+-------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------+------------+-------+-------+------------+-----------------+
+; S0               ; clk        ; 3.937 ; 4.046 ; Rise       ; clk             ;
+; S1               ; clk        ; 3.802 ; 3.881 ; Rise       ; clk             ;
+; alarma_enable    ; clk        ; 3.602 ; 3.667 ; Rise       ; clk             ;
+; intentos_out[*]  ; clk        ; 3.427 ; 3.482 ; Rise       ; clk             ;
+;  intentos_out[0] ; clk        ; 3.427 ; 3.482 ; Rise       ; clk             ;
+;  intentos_out[1] ; clk        ; 3.282 ; 3.307 ; Rise       ; clk             ;
+; servo_enable     ; clk        ; 3.288 ; 3.318 ; Rise       ; clk             ;
++------------------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                ;
++------------------+------------+-------+-------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------+------------+-------+-------+------------+-----------------+
+; S0               ; clk        ; 3.518 ; 3.593 ; Rise       ; clk             ;
+; S1               ; clk        ; 3.510 ; 3.568 ; Rise       ; clk             ;
+; alarma_enable    ; clk        ; 3.527 ; 3.589 ; Rise       ; clk             ;
+; intentos_out[*]  ; clk        ; 3.221 ; 3.245 ; Rise       ; clk             ;
+;  intentos_out[0] ; clk        ; 3.360 ; 3.412 ; Rise       ; clk             ;
+;  intentos_out[1] ; clk        ; 3.221 ; 3.245 ; Rise       ; clk             ;
+; servo_enable     ; clk        ; 3.226 ; 3.254 ; Rise       ; clk             ;
++------------------+------------+-------+-------+------------+-----------------+
+
+
+---------------------------------------------
+; Fast 1200mV 0C Model Metastability Report ;
+---------------------------------------------
+No synchronizer chains to report.
+
+
++------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                          ;
++------------------+--------+-------+----------+---------+---------------------+
+; Clock            ; Setup  ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+--------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -0.894 ; 0.180 ; N/A      ; N/A     ; -3.000              ;
+;  clk             ; -0.894 ; 0.180 ; N/A      ; N/A     ; -3.000              ;
+; Design-wide TNS  ; -3.498 ; 0.0   ; 0.0      ; 0.0     ; -10.421             ;
+;  clk             ; -3.498 ; 0.000 ; N/A      ; N/A     ; -10.421             ;
++------------------+--------+-------+----------+---------+---------------------+
+
+
++---------------------------------------------------------------------------+
+; Setup Times                                                               ;
++---------------+------------+-------+-------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++---------------+------------+-------+-------+------------+-----------------+
+; acceso_ok     ; clk        ; 1.909 ; 2.408 ; Rise       ; clk             ;
+; digits_ok     ; clk        ; 2.495 ; 2.864 ; Rise       ; clk             ;
+; modo_admin    ; clk        ; 2.664 ; 3.072 ; Rise       ; clk             ;
+; sensor_puerta ; clk        ; 2.539 ; 2.923 ; Rise       ; clk             ;
+; tecla_valida  ; clk        ; 2.321 ; 2.766 ; Rise       ; clk             ;
++---------------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Hold Times                                                                  ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; acceso_ok     ; clk        ; -0.495 ; -1.064 ; Rise       ; clk             ;
+; digits_ok     ; clk        ; -0.656 ; -1.211 ; Rise       ; clk             ;
+; modo_admin    ; clk        ; -0.709 ; -1.272 ; Rise       ; clk             ;
+; sensor_puerta ; clk        ; -0.559 ; -1.126 ; Rise       ; clk             ;
+; tecla_valida  ; clk        ; -0.826 ; -1.402 ; Rise       ; clk             ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Clock to Output Times                                                        ;
++------------------+------------+-------+-------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------+------------+-------+-------+------------+-----------------+
+; S0               ; clk        ; 6.660 ; 6.722 ; Rise       ; clk             ;
+; S1               ; clk        ; 6.404 ; 6.456 ; Rise       ; clk             ;
+; alarma_enable    ; clk        ; 6.031 ; 6.074 ; Rise       ; clk             ;
+; intentos_out[*]  ; clk        ; 5.696 ; 5.735 ; Rise       ; clk             ;
+;  intentos_out[0] ; clk        ; 5.696 ; 5.735 ; Rise       ; clk             ;
+;  intentos_out[1] ; clk        ; 5.410 ; 5.430 ; Rise       ; clk             ;
+; servo_enable     ; clk        ; 5.428 ; 5.446 ; Rise       ; clk             ;
++------------------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                ;
++------------------+------------+-------+-------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------+------------+-------+-------+------------+-----------------+
+; S0               ; clk        ; 3.518 ; 3.593 ; Rise       ; clk             ;
+; S1               ; clk        ; 3.510 ; 3.568 ; Rise       ; clk             ;
+; alarma_enable    ; clk        ; 3.527 ; 3.589 ; Rise       ; clk             ;
+; intentos_out[*]  ; clk        ; 3.221 ; 3.245 ; Rise       ; clk             ;
+;  intentos_out[0] ; clk        ; 3.360 ; 3.412 ; Rise       ; clk             ;
+;  intentos_out[1] ; clk        ; 3.221 ; 3.245 ; Rise       ; clk             ;
+; servo_enable     ; clk        ; 3.226 ; 3.254 ; Rise       ; clk             ;
++------------------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                                      ;
++-----------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin             ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++-----------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; servo_enable    ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; alarma_enable   ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; S1              ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; S0              ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; intentos_out[0] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; intentos_out[1] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_DCLK~   ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_nCEO~   ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
++-----------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++----------------------------------------------------------------------------+
+; Input Transition Times                                                     ;
++-------------------------+--------------+-----------------+-----------------+
+; Pin                     ; I/O Standard ; 10-90 Rise Time ; 90-10 Fall Time ;
++-------------------------+--------------+-----------------+-----------------+
+; acceso_ok               ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; sensor_puerta           ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; clk                     ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; reset                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; tecla_valida            ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; modo_admin              ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; digits_ok               ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_ASDO_DATA1~     ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_FLASH_nCE_nCSO~ ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_DATA0~          ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
++-------------------------+--------------+-----------------+-----------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Corner Signal Integrity Metrics                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ;
++-----------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin             ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; servo_enable    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 7.25e-07 V                   ; 2.35 V              ; -0.0111 V           ; 0.113 V                              ; 0.035 V                              ; 7.76e-10 s                  ; 8.04e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 7.25e-07 V                  ; 2.35 V             ; -0.0111 V          ; 0.113 V                             ; 0.035 V                             ; 7.76e-10 s                 ; 8.04e-10 s                 ; Yes                       ; Yes                       ;
+; alarma_enable   ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 7.25e-07 V                   ; 2.35 V              ; -0.0111 V           ; 0.113 V                              ; 0.035 V                              ; 7.76e-10 s                  ; 8.04e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 7.25e-07 V                  ; 2.35 V             ; -0.0111 V          ; 0.113 V                             ; 0.035 V                             ; 7.76e-10 s                 ; 8.04e-10 s                 ; Yes                       ; Yes                       ;
+; S1              ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 7.25e-07 V                   ; 2.35 V              ; -0.0111 V           ; 0.113 V                              ; 0.035 V                              ; 7.76e-10 s                  ; 8.04e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 7.25e-07 V                  ; 2.35 V             ; -0.0111 V          ; 0.113 V                             ; 0.035 V                             ; 7.76e-10 s                 ; 8.04e-10 s                 ; Yes                       ; Yes                       ;
+; S0              ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 7.25e-07 V                   ; 2.35 V              ; -0.0111 V           ; 0.113 V                              ; 0.035 V                              ; 7.76e-10 s                  ; 8.04e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 7.25e-07 V                  ; 2.35 V             ; -0.0111 V          ; 0.113 V                             ; 0.035 V                             ; 7.76e-10 s                 ; 8.04e-10 s                 ; Yes                       ; Yes                       ;
+; intentos_out[0] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 7.25e-07 V                   ; 2.35 V              ; -0.0111 V           ; 0.113 V                              ; 0.035 V                              ; 7.76e-10 s                  ; 8.04e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 7.25e-07 V                  ; 2.35 V             ; -0.0111 V          ; 0.113 V                             ; 0.035 V                             ; 7.76e-10 s                 ; 8.04e-10 s                 ; Yes                       ; Yes                       ;
+; intentos_out[1] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 7.25e-07 V                   ; 2.35 V              ; -0.0111 V           ; 0.113 V                              ; 0.035 V                              ; 7.76e-10 s                  ; 8.04e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 7.25e-07 V                  ; 2.35 V             ; -0.0111 V          ; 0.113 V                             ; 0.035 V                             ; 7.76e-10 s                 ; 8.04e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_DCLK~   ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.68e-07 V                   ; 2.35 V              ; -0.0132 V           ; 0.2 V                                ; 0.027 V                              ; 5.26e-10 s                  ; 4.81e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 5.68e-07 V                  ; 2.35 V             ; -0.0132 V          ; 0.2 V                               ; 0.027 V                             ; 5.26e-10 s                 ; 4.81e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_nCEO~   ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 9.36e-07 V                   ; 2.35 V              ; -0.00444 V          ; 0.18 V                               ; 0.019 V                              ; 7.23e-10 s                  ; 9.82e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 9.36e-07 V                  ; 2.35 V             ; -0.00444 V         ; 0.18 V                              ; 0.019 V                             ; 7.23e-10 s                 ; 9.82e-10 s                 ; Yes                       ; Yes                       ;
++-----------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Corner Signal Integrity Metrics                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ;
++-----------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin             ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; servo_enable    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.78e-08 V                   ; 2.71 V              ; -0.0349 V           ; 0.253 V                              ; 0.069 V                              ; 4.96e-10 s                  ; 5.19e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 2.78e-08 V                  ; 2.71 V             ; -0.0349 V          ; 0.253 V                             ; 0.069 V                             ; 4.96e-10 s                 ; 5.19e-10 s                 ; No                        ; Yes                       ;
+; alarma_enable   ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.78e-08 V                   ; 2.71 V              ; -0.0349 V           ; 0.253 V                              ; 0.069 V                              ; 4.96e-10 s                  ; 5.19e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 2.78e-08 V                  ; 2.71 V             ; -0.0349 V          ; 0.253 V                             ; 0.069 V                             ; 4.96e-10 s                 ; 5.19e-10 s                 ; No                        ; Yes                       ;
+; S1              ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.78e-08 V                   ; 2.71 V              ; -0.0349 V           ; 0.253 V                              ; 0.069 V                              ; 4.96e-10 s                  ; 5.19e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 2.78e-08 V                  ; 2.71 V             ; -0.0349 V          ; 0.253 V                             ; 0.069 V                             ; 4.96e-10 s                 ; 5.19e-10 s                 ; No                        ; Yes                       ;
+; S0              ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.78e-08 V                   ; 2.71 V              ; -0.0349 V           ; 0.253 V                              ; 0.069 V                              ; 4.96e-10 s                  ; 5.19e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 2.78e-08 V                  ; 2.71 V             ; -0.0349 V          ; 0.253 V                             ; 0.069 V                             ; 4.96e-10 s                 ; 5.19e-10 s                 ; No                        ; Yes                       ;
+; intentos_out[0] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.78e-08 V                   ; 2.71 V              ; -0.0349 V           ; 0.253 V                              ; 0.069 V                              ; 4.96e-10 s                  ; 5.19e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 2.78e-08 V                  ; 2.71 V             ; -0.0349 V          ; 0.253 V                             ; 0.069 V                             ; 4.96e-10 s                 ; 5.19e-10 s                 ; No                        ; Yes                       ;
+; intentos_out[1] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.78e-08 V                   ; 2.71 V              ; -0.0349 V           ; 0.253 V                              ; 0.069 V                              ; 4.96e-10 s                  ; 5.19e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 2.78e-08 V                  ; 2.71 V             ; -0.0349 V          ; 0.253 V                             ; 0.069 V                             ; 4.96e-10 s                 ; 5.19e-10 s                 ; No                        ; Yes                       ;
+; ~ALTERA_DCLK~   ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.22e-08 V                   ; 2.72 V              ; -0.0747 V           ; 0.28 V                               ; 0.169 V                              ; 3.1e-10 s                   ; 3.01e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 2.22e-08 V                  ; 2.72 V             ; -0.0747 V          ; 0.28 V                              ; 0.169 V                             ; 3.1e-10 s                  ; 3.01e-10 s                 ; No                        ; Yes                       ;
+; ~ALTERA_nCEO~   ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 3.53e-08 V                   ; 2.7 V               ; -0.0212 V           ; 0.204 V                              ; 0.049 V                              ; 4.85e-10 s                  ; 6.73e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 3.53e-08 V                  ; 2.7 V              ; -0.0212 V          ; 0.204 V                             ; 0.049 V                             ; 4.85e-10 s                 ; 6.73e-10 s                 ; No                        ; Yes                       ;
++-----------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 47       ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 47       ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 6     ; 6    ;
+; Unconstrained Input Port Paths  ; 28    ; 28   ;
+; Unconstrained Output Ports      ; 6     ; 6    ;
+; Unconstrained Output Port Paths ; 8     ; 8    ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
+    Info: Processing started: Wed May 06 20:26:41 2026
+Info: Command: quartus_sta FSM_ACCESOS -c FSM_ACCESOS
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (21077): Core supply voltage is 1.2V
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'FSM_ACCESOS.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name clk clk
+Info (332143): No user constrained clock uncertainty found in the design. Calling "derive_clock_uncertainty"
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1200mV 85C Model
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+Info (332146): Worst-case setup slack is -0.894
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -0.894              -3.498 clk 
+Info (332146): Worst-case hold slack is 0.344
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.344               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -3.000             -10.000 clk 
+Info: Analyzing Slow 1200mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+Info (332146): Worst-case setup slack is -0.699
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -0.699              -2.455 clk 
+Info (332146): Worst-case hold slack is 0.299
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.299               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -3.000             -10.000 clk 
+Info: Analyzing Fast 1200mV 0C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+Info (332146): Worst-case setup slack is -0.050
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -0.050              -0.080 clk 
+Info (332146): Worst-case hold slack is 0.180
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.180               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -3.000             -10.421 clk 
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 5 warnings
+    Info: Peak virtual memory: 4631 megabytes
+    Info: Processing ended: Wed May 06 20:26:43 2026
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:02
+
+

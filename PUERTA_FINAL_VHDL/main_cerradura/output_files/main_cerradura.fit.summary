@@ -1,0 +1,16 @@
+Fitter Status : Successful - Thu May 07 17:32:18 2026
+Quartus II 64-Bit Version : 13.1.0 Build 162 10/23/2013 SJ Web Edition
+Revision Name : main_cerradura
+Top-level Entity Name : main_cerradura
+Family : Cyclone III
+Device : EP3C16F484C6
+Timing Models : Final
+Total logic elements : 649 / 15,408 ( 4 % )
+    Total combinational functions : 628 / 15,408 ( 4 % )
+    Dedicated logic registers : 276 / 15,408 ( 2 % )
+Total registers : 276
+Total pins : 45 / 347 ( 13 % )
+Total virtual pins : 0
+Total memory bits : 0 / 516,096 ( 0 % )
+Embedded Multiplier 9-bit elements : 0 / 112 ( 0 % )
+Total PLLs : 0 / 4 ( 0 % )
